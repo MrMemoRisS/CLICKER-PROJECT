@@ -1,0 +1,177 @@
+/*ОБЩЕЕ*/
+* {
+    box-sizing: border-box;
+
+    color: #C8A8B2;
+}
+
+body {
+    margin: 0;
+
+    background-image: radial-gradient(circle, #1f0e12, #12070A);
+}
+/*ОБЩЕЕ*/
+
+/*HEADER, Логотип и заполнение*/
+header {
+    display: flex;
+    width: 100%;
+    height: 250px;
+}
+
+#logo {
+    flex: 3.5;
+    min-width: 0;
+}
+
+#fill1, #fill2 {
+    flex: 1;
+    min-width: 0;
+}
+
+#imgfill1, #imgfill2 {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+/*HEADER, Логотип и заполнение*/
+
+/*NAV, Список для перехода на другие страницы*/
+#navigation {
+    display: flex;
+    width: 90%;
+    height: 45px;
+    justify-content: center;
+    margin: auto;
+
+    background-image: radial-gradient(circle, #3b1a26, #2A111A);
+    box-shadow: 0px 0px 15px #290f19;
+    border: 1px solid #471C2B;
+    border-radius: 20px;
+}
+
+#navlist {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    gap: 30px;
+}
+
+.navlistpoint {
+    position: relative;
+    cursor: pointer;
+}
+
+#navlistdrop {
+    list-style: none;
+    display: none;
+    position: absolute;
+    padding: 0;
+    margin: 0;
+    padding-top: 15px;
+    min-width: 180px;
+    transform: translateX(-65px);
+    
+    border-top: 15px solid transparent;
+    background-clip: padding-box;
+
+    border-radius: 15px;
+    background-image: radial-gradient(circle, #3b1a26, #2A111A);
+    border-bottom: 1px solid #471C2B;
+    border-left: 1px solid #471C2B;
+    border-right: 1px solid #471C2B;
+}
+
+#navlistdrop li {
+    padding-top: 15px;
+    padding-left: 5px;
+    padding-bottom: 10px;
+    
+}
+
+#navlist a {
+    color: #C8A8B2;
+    text-decoration: none;
+}
+/*NAV, Список для перехода на другие страницы*/
+
+/*MAIN, Главная кнопка и баннеры*/
+main {
+    display: flex;
+    width: 100%;
+    height: 500px;
+}
+
+#fill3, #fill4 {
+    flex: 2;
+    min-width: 0;
+}
+
+#imgfill3, #imgfill4 {
+    display: block;
+    width: 100%;
+    height: 120%;
+    object-fit: cover;
+}
+
+#mainsection {
+    flex: 5;
+    display: flex;
+    min-width: 0;
+    justify-content: center;
+    margin-top: 25px;
+
+    background-image: radial-gradient(circle, #3b1a26, #2A111A);
+    box-shadow: 0px 0px 15px #f59f0b9d;
+    border: 1px solid #F59E0B;
+    border-radius: 20px;
+}
+
+#playbutton {
+    width: 50%;
+    height: 70px;
+    margin-top: 150px;
+
+    background-image: radial-gradient(circle, #D92650, #a31838);
+    border: 1px solid #F59E0B;
+    box-shadow: 0px 0px 15px #a36904af;
+    border-radius: 20px;
+    font-size: 30px;
+}
+
+/*FOOTER*/
+footer {
+    display: flex;
+    width: 100%;
+    height: 130px;
+    justify-content: center;
+    margin-top: 70px;
+
+    background-image: radial-gradient(circle, #3b1a26, #2A111A);
+    box-shadow: 0px 0px 15px #290f19;
+    border: 1px solid #471C2B;
+    border-radius: 20px;
+}
+
+#authorslist {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    gap: 30px;
+}
+
+#authors h3 {
+    text-align: center;
+}
+/*FOOTER*/
+
+
+/*ANIMATIONS*/
+.scalebg {
+    transition: transform 0.3s ease-in-out;
+}
+
+.scalebg:hover {
+    transform: scale(1.03);
+}
