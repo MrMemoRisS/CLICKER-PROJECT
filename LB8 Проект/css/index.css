@@ -8,6 +8,7 @@
 body {
     margin: 0;
 
+    font-family: 'Russo One', sans-serif;
     background-image: radial-gradient(circle, #1f0e12, #12070A);
 }
 /*ОБЩЕЕ*/
@@ -22,6 +23,13 @@ header {
 #logo {
     flex: 3.5;
     min-width: 0;
+}
+
+#logoimg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
 #fill1, #fill2 {
@@ -49,6 +57,8 @@ header {
     box-shadow: 0px 0px 15px #290f19;
     border: 1px solid #471C2B;
     border-radius: 20px;
+
+    transition: box-shadow 0.3s ease-in-out, transform 0.3s ease-in-out;
 }
 
 #navlist {
@@ -72,6 +82,7 @@ header {
     padding-top: 15px;
     min-width: 180px;
     transform: translateX(-65px);
+    z-index: 10;
     
     border-top: 15px solid transparent;
     background-clip: padding-box;
@@ -87,7 +98,6 @@ header {
     padding-top: 15px;
     padding-left: 5px;
     padding-bottom: 10px;
-    
 }
 
 #navlist a {
@@ -126,6 +136,8 @@ main {
     box-shadow: 0px 0px 15px #f59f0b9d;
     border: 1px solid #F59E0B;
     border-radius: 20px;
+
+    transition: box-shadow 0.3s ease-in-out, transform 0.3s ease-in-out;
 }
 
 #playbutton {
@@ -138,6 +150,9 @@ main {
     box-shadow: 0px 0px 15px #a36904af;
     border-radius: 20px;
     font-size: 30px;
+    cursor: pointer;
+    
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out, background-image 0.3s ease-in-out;
 }
 
 /*FOOTER*/
@@ -164,14 +179,39 @@ footer {
 #authors h3 {
     text-align: center;
 }
+
+address li {
+    font-weight: bold;
+}
 /*FOOTER*/
 
 
 /*ANIMATIONS*/
-.scalebg {
-    transition: transform 0.3s ease-in-out;
+#navigation:hover, #mainsection:hover {
+    transform: scale(1.02);
 }
 
-.scalebg:hover {
+#mainsection:hover {
+    box-shadow: 0px 0px 20px #f59f0b9d;
+}
+
+#navigation:hover {
+    box-shadow: 0px 0px 20px #290f19;
+}
+
+#playbutton:hover {
     transform: scale(1.03);
+    box-shadow: 0px 0px 20px #F59E0B;
+}
+
+#playbutton:active {
+    transform: scale(0.97);
+}
+
+.fontanim, #navlist a {
+    transition: color 0.2s ease-in-out;
+}
+
+.fontanim:hover, #navlist a:hover{
+    color: #aeece9;
 }

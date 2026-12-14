@@ -7,3 +7,7 @@ $(".navlistpoint").mouseenter(function() {
 $(".navlistpoint").mouseleave(function() {
     $(this).children("#navlistdrop").stop().slideToggle(150);
 });
+
+$("#playbutton").click(function() {
+    window.location.href = "clicker.html";
+});
