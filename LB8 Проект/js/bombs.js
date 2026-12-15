@@ -48,3 +48,11 @@ $(".myRow").on("click", function () {
         $(this).addClass("safe");
     }
 });
+
+$(".navlistpoint").mouseenter(function() {
+    $(this).children("#navlistdrop").stop().slideToggle(150);
+});
+
+$(".navlistpoint").mouseleave(function() {
+    $(this).children("#navlistdrop").stop().slideToggle(150);
+});

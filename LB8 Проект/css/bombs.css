@@ -1,25 +1,32 @@
-
 html, body {
   height: 100%;
   margin: 0;
-  background-color: #121417;
-  color:#9CA3AF ;
+  background-color: #140B0E; /* Глубокий тёмно-бордовый фон */
+  color: #D6C3C7;  
+  font-family: 'Russo One';          /* Тёплый светло-пепельный текст */
+}
+
+#logoimg{
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* object-fit: contain; */
 }
 
 header {
   width: 70%;
   height: 20%;
   margin: auto;
-  border: 1px solid #2E3440;
+  border: 1px solid #4D212D;
+  border-radius: 15px;
   box-sizing: border-box;
-  background-color: #1E2229;
 }
 
 nav {
   width: 13%;
   height: 4%;
-  border: 1px solid #2E3440;
-  background-color: #1E2229;
+  border: 1px solid #4D212D;
+  background-color: #211217;
 }
 
 main {
@@ -32,24 +39,25 @@ main {
 
 .panel_controls {
   height: 20%;
-  border: 1px solid #2E3440;
+  border: 1px solid #4D212D;
   margin-top: 250px;
   margin-left: 10px;
   width: 35%;
   border-radius: 15px;
   text-align: center;
-  background-color: #1E2229;
+  background-color: #211217;
 }
 
 #divRules {
   width: 13%;
-  border: 1px solid #2E3440;
+  border: 1px solid #4D212D;
   border-radius: 15px;
-  background-color: #1E2229;
+  background-color: #211217;
 }
 
-h2{
-    text-align: center;
+h2 {
+  text-align: center;
+  color: #F2D8DE;
 }
 
 .center_column {
@@ -58,21 +66,24 @@ h2{
   align-items: center;
   margin: auto;
   padding: 20px;
-  border: 1px solid #2E3440;
+  border: 1px solid #F59E0B;
+  box-shadow: 0px 0px 15px #f59f0b9d;
   border-radius: 15px;
   height: 500px;
-  background-color: #1E2229;
+  background-color: #211217;
 }
 
 #balance {
   width: 100px;
   height: 25px;
   margin-bottom: 10px;
-  border: 1px solid #2E3440;
+  border: 1px solid #F59E0B; 
+  box-shadow: 0px 0px 15px #f59f0b9d;
   border-radius: 8px;
   text-align: center;
   line-height: 25px;
-  background-color: #2A303C;
+  background-color: #331921; 
+  color: #FFF0F3;
 }
 
 #flexContainer {
@@ -87,13 +98,17 @@ h2{
 .myRow {
   width: 50px;
   height: 50px;
-  border: 1px solid #2E3440;
+  border: 1px solid #592433;
   border-radius: 10px;
   box-sizing: border-box;
   font-size: 30px;
   text-align: center;
   line-height: 48px;
   cursor: pointer;
+  background-color: #331921; /* Базовый цвет плитки */
+  color: #F2D8DE;
+  transition: background-color 0.4s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+
 }
 
 .myRow:nth-child(7n + 2),
@@ -101,38 +116,37 @@ h2{
   margin-right: 40px;
 }
 
-.navigator{
-    border: 1px solid #2E3440;
-    border-radius: 10px;
-    position: absolute;
-    width: 15%;
-    height: 5%;
-    margin-top: 10px;
-    margin-left: 10px;
-    text-align: center;
-}
-
-input[type="button"]{
-    width: 100px;
-}
-
-input[type="number"]{
-    width: 80px;
-}
-
-.myRow {
-  width: 50px;
-  height: 50px;
-  border: 1px solid #2E3440;
+.navigator {
+  border: 1px solid #4D212D;
   border-radius: 10px;
-  box-sizing: border-box;
-  font-size: 30px;
+  position: absolute;
+  width: 15%;
+  height: 5%;
+  margin-top: 10px;
+  margin-left: 10px;
   text-align: center;
-  line-height: 48px;
-  cursor: pointer;
-  background-color: #2A303C;
+  background-color: #211217;
+}
 
-  transition: background-color 0.4s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+input[type="button"] {
+  width: 100px;
+  background-color: #6E2B3D; /* Винная кнопка */
+  color: #FFF0F3;
+  border: 1px solid #943A52;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+input[type="button"]:hover {
+  background-color: #8A354C;
+}
+
+input[type="number"] {
+  width: 80px;
+  background-color: #140B0E;
+  color: #FFF0F3;
+  border: 1px solid #592433;
+  border-radius: 6px;
 }
 
 .myRow.safe {
@@ -143,8 +157,40 @@ input[type="number"]{
   box-shadow: 0 0 12px rgba(46, 204, 113, 0.6);
 }
 
-
 .myRow:not(.safe):not(.bomb-exploded):hover {
-  background-color: #f0f0f0;
+  background-color: #542332; /* Подсветка плитки при наведении */
+  border-color: #8A354C;
   transform: scale(1.04);
+}
+
+#navlistdrop {
+  list-style: none;
+  display: none;
+  position: absolute;
+  padding: 0;
+  margin: 0;
+  padding-top: 15px;
+  min-width: 180px;
+  z-index: 10;
+
+  transform: translateX(-65px);
+  background-clip: padding-box;
+  border-radius: 15px;
+  background-image: radial-gradient(circle, #3b1a26, #2A111A);
+  border-bottom: 1px solid #471C2B;
+  border-left: 1px solid #471C2B;
+  border-right: 1px solid #471C2B;
+}
+
+#navlist a{
+    color: #C8A8B2;
+    text-decoration: none;
+}
+
+#navlist {
+    justify-content: center;
+    display: flex;
+    list-style: none;
+    padding: 0;
+    gap: 30px;
 }

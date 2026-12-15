@@ -3,21 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <title>Mines 7x7</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/bombs.css">
 </head>
 <body>
-  <header></header>
+  <header>
+    <img src="images/spishi_u_belodeda_logo_v5_smooth_1075x144.png" id="logoimg">
+  </header>
 
   <main>
     <nav class="navigator">
-      <ul>
-        <li>Меню</li>
-        <li><ul>
-          <li></li>
-          <li></li>
-          <li></li>
-        </ul></li>
-      </ul>
+      <ul id="navlist">
+            <li class="navlistpoint fontanim">ИГРЫ
+                <ul id="navlistdrop">
+                    <li class="fontanim"><a href="games.html#crash" >CRASH</a></li>
+                    <li class="fontanim"><a href="games.html#wheel">КОЛЕСО ФОРТУНЫ</a></li>
+                </ul>
+            </li>
+        </ul>
     </nav>
     <aside class="panel_controls">
       <h2>Элементы управления</h2>
