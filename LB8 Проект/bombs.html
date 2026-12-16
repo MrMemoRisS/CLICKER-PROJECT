@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Mines 7x7</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/bombs.css">
+</head>
+<body>
+  <header>
+    <img src="images/spishi_u_belodeda_logo_v5_smooth_1075x144.png" id="logoimg">
+  </header>
+
+  <main>
+    <nav class="navigator">
+      <ul id="navlist">
+            <li class="navlistpoint fontanim">ИГРЫ
+                <ul id="navlistdrop">
+                    <li class="fontanim"><a href="games.html#crash" >CRASH</a></li>
+                    <li class="fontanim"><a href="games.html#wheel">КОЛЕСО ФОРТУНЫ</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+    <aside class="panel_controls">
+      <h2>Элементы управления</h2>
+      <label for="betInput">Ставка</label>
+      <input type="number" id="betInput" min="1" placeholder="0">
+      <input type="button" id="playBtn" value="Играть">
+      <input type="button" id="newGameBtn" value="Новая игра">
+      <input type="button" id="saveBtn" value="Сдать работу">
+      <div id="gameStats">
+        Кэф: <span id="currentCoeff">1.00</span>x | Забрать: <span id="potentialWin">0</span>
+      </div>
+    </aside>
+
+    <div class="center_column">
+      <b>Баланс</b>
+      <div id="balance"></div>
+      <div id="flexContainer">
+        <div class="myRow" id="myRow1"></div>
+        <div class="myRow" id="myRow2"></div>
+        <div class="myRow" id="myRow3"></div>
+        <div class="myRow" id="myRow4"></div>
+        <div class="myRow" id="myRow5"></div>
+        <div class="myRow" id="myRow6"></div>
+        <div class="myRow" id="myRow7"></div>
+        <div class="myRow" id="myRow8"></div>
+        <div class="myRow" id="myRow9"></div>
+        <div class="myRow" id="myRow10"></div>
+        <div class="myRow" id="myRow11"></div>
+        <div class="myRow" id="myRow12"></div>
+        <div class="myRow" id="myRow13"></div>
+        <div class="myRow" id="myRow14"></div>
+        <div class="myRow" id="myRow15"></div>
+        <div class="myRow" id="myRow16"></div>
+        <div class="myRow" id="myRow17"></div>
+        <div class="myRow" id="myRow18"></div>
+        <div class="myRow" id="myRow19"></div>
+        <div class="myRow" id="myRow20"></div>
+        <div class="myRow" id="myRow21"></div>
+        <div class="myRow" id="myRow22"></div>
+        <div class="myRow" id="myRow23"></div>
+        <div class="myRow" id="myRow24"></div>
+        <div class="myRow" id="myRow25"></div>
+        <div class="myRow" id="myRow26"></div>
+        <div class="myRow" id="myRow27"></div>
+        <div class="myRow" id="myRow28"></div>
+        <div class="myRow" id="myRow29"></div>
+        <div class="myRow" id="myRow30"></div>
+        <div class="myRow" id="myRow31"></div>
+        <div class="myRow" id="myRow32"></div>
+        <div class="myRow" id="myRow33"></div>
+        <div class="myRow" id="myRow34"></div>
+        <div class="myRow" id="myRow35"></div>
+        <div class="myRow" id="myRow36"></div>
+        <div class="myRow" id="myRow37"></div>
+        <div class="myRow" id="myRow38"></div>
+        <div class="myRow" id="myRow39"></div>
+        <div class="myRow" id="myRow40"></div>
+        <div class="myRow" id="myRow41"></div>
+        <div class="myRow" id="myRow42"></div>
+        <div class="myRow" id="myRow43"></div>
+        <div class="myRow" id="myRow44"></div>
+        <div class="myRow" id="myRow45"></div>
+        <div class="myRow" id="myRow46"></div>
+        <div class="myRow" id="myRow47"></div>
+        <div class="myRow" id="myRow48"></div>
+        <div class="myRow" id="myRow49"></div>
+      </div>
+    </div>
+
+    <aside id="divRules" class="panel">
+      <h2>Правила игры</h2>
+      <ul>
+        <li>Главная задача — <b>списать у Белодеда</b>.</li>
+        <li>Выбираешь парту, чтобы успешно списать</li>
+        <li>Выберешь ненадёжную парту — Николай Иванович найдет тебя</li>
+        <li>Нажми <b>сдать работа</b> в любой момент, чтобы не попасться.</li>
+      </ul>
+    </aside>
+  </main>
+
+  <script src="js/jquery-4.1.0.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/player.js"></script>  
+  <script src="js/bombs.js"></script>
+  
+</body>
+</html>
