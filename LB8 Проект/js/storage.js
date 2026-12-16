@@ -30,5 +30,5 @@ function loadPlayer() {
 }
 
 function deletePlayer() {
-    localStorage.removeItem("player");
+    localStorage.removeItem("Player");
 }

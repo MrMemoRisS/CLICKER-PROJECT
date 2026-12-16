@@ -1,174 +1,312 @@
+
 "use strict";
-let count = 20000;
-const countEl = document.getElementById("count");
 
-let work1 = function () {
-  if (power5) {
-    count += 15;
-  } else if (power4) {
-    count += 10;
-  } else if (power3) {
-    count += 5;
-  } else if (power2) {
-    count += 3;
-  } else if (power1) {
-    count += 2;
-  } else {
-    count += 1;
-  }
-  countEl.innerHTML = count;
-}
-//Возможно придется сделать кнопку сохранения прогресса
-//автокликер
-let steps=1;
-let au1=function(){
- const cost = 10000;
-  if (count < cost) {
-    alert("Недостаточно очков!");
-    return;
-  }
-  count -= cost;
-   setInterval(function auto() {
-    count += steps;
-    countEl.innerHTML = count;
-  }, 10000);
-}
+// Элементы страницы
+const countEl = $("#count");
 
-let au2=function(){
- const cost = 20000;
-  if (count < cost) {
-    alert("Недостаточно очков!");
-    return;
-  }
-  count -= cost;
-   setInterval(function auto() {
-    count += steps;
-    countEl.innerHTML = count;
-  }, 8000);
+const clickPowerValue = $("#clickPowerValue");
+const autoPowerValue = $("#autoPowerValue");
+
+const clickUpgradeButton = $("#clickUpgradeButton");
+const autoUpgradeButton = $("#autoUpgradeButton");
+const autoPowerUpgradeButton = $("#autoPowerUpgradeButton");
+
+const clickUpgradeDescription = $("#clickUpgradeDescription");
+const autoUpgradeDescription = $("#autoUpgradeDescription");
+const autoPowerDescription = $("#autoPowerDescription");
+
+const upgradeMessage = $("#upgradeMessage");
+
+// Уровни улучшений
+let clickLevel = 0;
+let autoLevel = 0;
+let autoPowerLevel = 0;
+
+// Стоимость улучшений
+const clickCosts = [10000, 50000, 100000, 500000, 1000000];
+const autoCosts = [10000, 20000, 50000, 100000, 200000];
+const autoPowerCosts = [10000, 30000, 50000];
+
+// Значения улучшений
+const clickValues = [2, 3, 5, 10, 15];
+const autoIntervals = [10000, 8000, 5000, 1000, 500];
+const autoPowerValues = [2, 5, 10];
+
+let autoTimer = null;
+
+// Форматирование чисел
+function formatNumber(value) {
+    return Math.floor(value).toLocaleString("ru-RU");
 }
 
-let au3=function(){
- const cost = 50000;
-  if (count < cost) {
-    alert("Недостаточно очков!");
-    return;
-  }
-  count -= cost;
-   setInterval(function auto() {
-    count += steps;
-    countEl.innerHTML = count;
-  }, 5000);
+// Сохранение уровней улучшений
+function saveUpgradeLevels() {
+    const upgrades = {
+        clickLevel,
+        autoLevel,
+        autoPowerLevel
+    };
+
+    localStorage.setItem("ClickerUpgrades", JSON.stringify(upgrades)); //Создает ячейку в локальной памяти и загружает JSON строку в нее
 }
 
-let au4=function(){
- const cost = 100000;
-  if (count < cost) {
-    alert("Недостаточно очков!");
-    return;
-  }
-  count -= cost;
-   setInterval(function auto() {
-    count += steps;
-    countEl.innerHTML = count;
-  }, 1000);
+// Загрузка уровней улучшений
+function loadUpgradeLevels() {
+    const saved = localStorage.getItem("ClickerUpgrades");
+
+    if (saved !== null) {
+        try {
+            const upgrades = JSON.parse(saved);
+
+            clickLevel = Number.isInteger(upgrades.clickLevel)
+                ? Math.min(Math.max(upgrades.clickLevel, 0), clickCosts.length) : 0;
+
+            autoLevel = Number.isInteger(upgrades.autoLevel)
+                ? Math.min(Math.max(upgrades.autoLevel, 0), autoCosts.length) : 0;
+
+            autoPowerLevel = Number.isInteger(upgrades.autoPowerLevel)
+                ? Math.min(Math.max(upgrades.autoPowerLevel, 0), autoPowerCosts.length) : 0;
+
+        } catch (error) {
+            console.error("Ошибка загрузки улучшений:", error);
+        }
+    }
+
+    // Восстановление силы нажатия
+    if (clickLevel > 0) {
+        Player.clickPower = clickValues[clickLevel - 1];
+    }
+
+    // Восстановление силы автокликера
+    if (autoPowerLevel > 0) {
+        Player.autoClickPower = autoPowerValues[autoPowerLevel - 1];
+    }
+
+    if (autoLevel > 0 && Player.autoClickPower < 1) {
+        Player.autoClickPower = 1;
+    }
 }
 
-let au5=function(){
- const cost = 200000;
-  if (count < cost) {
-    alert("Недостаточно очков!");
-    return;
-  }
-  count -= cost;
-   setInterval(function auto() {
-    count += steps;
-    countEl.innerHTML = count;
-  }, 500);
-}
- 
-//Cила нажатия
-let power1=false;
-let power2=false;
-let power3=false;
-let power4=false;
-let power5=false;
+// Обновление отображения
+function updateBalance() {
+    countEl.text(formatNumber(Player.balance));
 
-let pw1=function(){
-  const cost = 10000;
-  if (count < cost) {
-    alert("Недостаточно очков!");
-    return;
-  }
+    clickPowerValue.text(formatNumber(Player.clickPower));
 
-  count -= cost;
-  power1 = true;
-}
-let pw2=function(){
-  const cost = 50000;
-  if (count < cost) {
-    alert("Недостаточно очков!");
-    return;
-  }
+    autoPowerValue.text(
+        formatNumber(autoLevel > 0 ? Player.autoClickPower : 0)
+    );
 
-  count -= cost;
-  power2 = true;
-}
-let pw3=function(){
-  const cost = 100000;
-  if (count < cost) {
-    alert("Недостаточно очков!");
-    return;
-  }
-
-  count -= cost;
-  power3 = true;
-}
-let pw4=function(){
-  const cost = 500000;
-  if (count < cost) {
-    alert("Недостаточно очков!");
-    return;
-  }
-
-  count -= cost;
-  power4 = true;
-}
-let pw5=function(){
-  const cost = 1000000;
-  if (count < cost) {
-    alert("Недостаточно очков!");
-    return;
-  }
-
-  count -= cost;
-  power5 = true;
+    updateUpgradeButtons();
 }
 
-//сила автокликера
-let apw1=function(){
-  const cost = 10000;
-  if (count < cost) {
-    alert("Недостаточно очков!");
-    return;
-  }
-  steps=2
-}
-let apw2=function(){
-  const cost = 30000;
-  if (count < cost) {
-    alert("Недостаточно очков!");
-    return;
-  }
-  steps=5
-}
-let apw3=function(){
-  const cost = 50000;
-  if (count < cost) {
-    alert("Недостаточно очков!");
-    return;
-  }
-  steps=10
+// Обновление кнопок улучшений
+function updateUpgradeButtons() {
+
+    // Сила нажатия
+    if (clickLevel < clickCosts.length) {
+        const cost = clickCosts[clickLevel];
+
+        clickUpgradeButton.text("УЛУЧШИТЬ · " + formatNumber(cost));
+        clickUpgradeButton.prop("disabled", Player.balance < cost);
+
+        clickUpgradeDescription.text(
+            "Уровень " + (clickLevel + 1) +
+            " · " + Player.clickPower + " монет за клик"
+        );
+    } else {
+        clickUpgradeButton.text("МАКСИМАЛЬНЫЙ УРОВЕНЬ");
+        clickUpgradeButton.prop("disabled", true);
+
+        clickUpgradeDescription.text(
+            "Максимальная сила нажатия достигнута"
+        );
+    }
+
+    // Автокликер
+    if (autoLevel < autoCosts.length) {
+        const cost = autoCosts[autoLevel];
+
+        autoUpgradeButton.text(
+            (autoLevel === 0 ? "КУПИТЬ · " : "УЛУЧШИТЬ · ") +
+            formatNumber(cost)
+        );
+
+        autoUpgradeButton.prop("disabled", Player.balance < cost);
+
+        autoUpgradeDescription.text(
+            autoLevel === 0
+                ? "Уровень 0 · пока не работает"
+                : "Уровень " + autoLevel +
+                  " · срабатывает каждые " +
+                  (autoIntervals[autoLevel - 1] / 1000) + " сек."
+        );
+    } else {
+        autoUpgradeButton.text("МАКСИМАЛЬНЫЙ УРОВЕНЬ");
+        autoUpgradeButton.prop("disabled", true);
+
+        autoUpgradeDescription.text(
+            "Максимальная скорость автокликера достигнута"
+        );
+    }
+
+    // Сила автокликера
+    if (autoPowerLevel < autoPowerCosts.length) {
+        const cost = autoPowerCosts[autoPowerLevel];
+
+        autoPowerUpgradeButton.text(
+            "УЛУЧШИТЬ · " + formatNumber(cost)
+        );
+
+        autoPowerUpgradeButton.prop("disabled", Player.balance < cost);
+
+        autoPowerDescription.text(
+            "Уровень " + autoPowerLevel +
+            " · " + (Player.autoClickPower || 1) +
+            " монет за срабатывание"
+        );
+    } else {
+        autoPowerUpgradeButton.text("МАКСИМАЛЬНЫЙ УРОВЕНЬ");
+        autoPowerUpgradeButton.prop("disabled", true);
+
+        autoPowerDescription.text(
+            "Максимальная сила автокликера достигнута"
+        );
+    }
 }
 
-console.log("Баланс игрока:", Player.balance);
-console.log("LocalStorage:", localStorage.getItem("Player"));
+// Сообщение игроку
+function setMessage(message, error = false) {
+    upgradeMessage.text(message);
+    upgradeMessage.toggleClass("error", error);
+}
+
+// Покупка улучшения
+function buyUpgrade(cost) {
+    if (!Player.spendMoney(cost)) {
+        setMessage("Недостаточно FITCOIN!", true);
+        updateBalance();
+
+        return false;
+    }
+
+    return true;
+}
+
+// Нажатие на монету
+function work1() {
+    Player.addMoney(Player.clickPower);
+    updateBalance();
+}
+
+// Автокликер
+function restartAutoClicker() {
+    if (autoTimer !== null) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+    }
+
+    if (autoLevel === 0) {
+        return;
+    }
+
+    autoTimer = setInterval(function () {
+        Player.addMoney(Player.autoClickPower || 1);
+        updateBalance();
+    }, autoIntervals[autoLevel - 1]);
+}
+
+// Улучшение силы нажатия
+function pw1() {
+    if (clickLevel >= clickCosts.length) {
+        return;
+    }
+
+    if (!buyUpgrade(clickCosts[clickLevel])) {
+        return;
+    }
+
+    Player.clickPower = clickValues[clickLevel];
+    clickLevel++;
+
+    Player.save();
+    saveUpgradeLevels();
+
+    setMessage("Сила нажатия улучшена!");
+    updateBalance();
+}
+
+// Улучшение автокликера
+function au1() {
+    if (autoLevel >= autoCosts.length) {
+        return;
+    }
+
+    if (!buyUpgrade(autoCosts[autoLevel])) {
+        return;
+    }
+
+    autoLevel++;
+
+    if (Player.autoClickPower < 1) {
+        Player.autoClickPower = 1;
+    }
+
+    Player.save();
+    saveUpgradeLevels();
+
+    restartAutoClicker();
+
+    setMessage("Автокликер улучшен!");
+    updateBalance();
+}
+
+// Улучшение силы автокликера
+function apw1() {
+    if (autoPowerLevel >= autoPowerCosts.length) {
+        return;
+    }
+
+    if (!buyUpgrade(autoPowerCosts[autoPowerLevel])) {
+        return;
+    }
+
+    Player.autoClickPower = autoPowerValues[autoPowerLevel];
+    autoPowerLevel++;
+
+    Player.save();
+    saveUpgradeLevels();
+
+    setMessage("Сила автокликера улучшена!");
+    updateBalance();
+}
+
+// Обработчики событий через jQuery
+$(document).ready(function () {
+
+    // Нажатие на монету
+    $("#clickButton").on("click", work1);
+
+    // Покупка улучшений
+    clickUpgradeButton.on("click", pw1);
+    autoUpgradeButton.on("click", au1);
+    autoPowerUpgradeButton.on("click", apw1);
+
+    // Выпадающее меню
+    $(".navlistpoint").hover(
+        function () {
+            $(this).children("#navlistdrop").stop(true, true).slideDown(200);
+        },
+        function () {
+            $(this).children("#navlistdrop").stop(true, true).slideUp(200);
+        }
+    );
+
+    // Запуск кликера
+    loadUpgradeLevels();
+    updateBalance();
+    restartAutoClicker();
+});
+
+console.log(Player.balance);
+console.log(Player);

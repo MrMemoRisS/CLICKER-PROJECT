@@ -1,245 +1,95 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    
-    
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/clicker.css">
 
-    body {
-      margin: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: #12070A;
-      color: #f7ecee;
-    }
-
-    .container {
-      display: flex;
-      min-height: 100vh;
-    }
-
-    .left {
-      flex: 4;
-      padding: 24px 20px;
-      background: #12070A;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-      border-right: 1px solid #4a1220;
-    }
-
-    .middle {
-      flex: 4;
-      padding: 24px 20px;
-      background: #1f0e12;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      border-right: 1px solid #4a1220;
-    }
-
-    .right {
-      flex: 1;
-      min-width: 180px;
-      padding: 24px 16px;
-      background: #2c0b14;
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 10px;
-    }
-.right a {
-      display: block;
-      padding: 12px 16px;
-      background: #3d0f1b;
-      color: #fff0f3;
-      border: 1px solid #7a1e36;
-      border-radius: 10px;
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 600;
-      text-align: center;
-      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
-    }
-
-    .right a:hover {
-      background: #591628;
-      border-color: #c93b5b;
-      color: #f5e16f;
-      transform: translateY(-2px);
-    }
-
-    .right a:active {
-      transform: scale(0.97);
-    }
-
-
-    .img-btn {
-      width: 220px;
-      height: auto;
-      cursor: pointer;
-      border-radius: 14px;
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .img-btn:hover {
-      transform: scale(1.03);
-    }
-
-    .img-btn:active {
-      transform: scale(0.88);
-      transition: transform 0.1s ease-out;
-    }
-
-    #count, #hed {
-      margin: 0;
-      font-size: 45px;
-      color: #f5e16f;
-    }
-
-    .btn {
-      padding: 12px 20px;
-      background: #3d0f1b;
-      color: #fff0f3;
-      border: 1px solid #7a1e36;
-      border-radius: 10px;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
-    }
-
-    .btn:hover {
-      background: #591628;
-      border-color: #c93b5b;
-      transform: translateY(-2px);
-    }
-
-    .btn:active {
-      transform: scale(0.97);
-    }
-    input{
-      margin: 10px;
-    }
-  </style>
+    <title>Кликер</title>
 </head>
 <body>
-  <div class="container">
-    <div class="left">
-      <h1 id="count">0</h1>
-      <input
-        class="img-btn"
-        type="image"
-        src="c:\Users\User\Desktop\Лабы\КЯР\Kr7\bgtu-gerb-png.png"
-        onclick="work1()">
-    </div>
+<header>
+    <a href="index.html">
+        <img src="images/spishi_u_belodeda_logo_v5_smooth_1075x144.png"
+             id="logoimg" alt="Логотип">
+    </a>
+</header>
 
-    <div class="middle">
-      <div id="hed">Улучшения</div>
-        <div>
-        <input
-        class="btn"
-        type="button"
-        value="Сила нажатия уровень 1(10K)"
-        onclick="pw1()"><br>
-
-        <input
-        class="btn"
-        type="button"
-        value="Сила нажатия уровень 2(50K)"
-        onclick="pw2()"><br>
-
-        <input
-        class="btn"
-        type="button"
-        value="Сила нажатия уровень 3(100K)"
-        onclick="pw3()"><br>
-
-        <input
-        class="btn"
-        type="button"
-        value="Сила нажатия уровень 4(500K)"
-        onclick="pw4()"><br>
-
-        <input
-        class="btn"
-        type="button"
-        value="Сила нажатия уровень 5(1M)"
-        onclick="pw5()"><br>
+<nav id="navigation">
+    <ul id="navlist">
+        <li class="navlistpoint fontanim">ИГРЫ
+            <ul id="navlistdrop">
+                <li class="fontanim"><a href="clicker.html">КЛИКЕР</a></li>
+                <li class="fontanim"><a href="bombs.html">СПИШИ У БЕЛОДЕДА</a></li>
+                <li class="fontanim"><a href="bombs.html">КОЛЕСО ФОРТУНЫ</a></li>
+            </ul>
+        </li>
+    </ul>
+</nav>
+<main>
+    <section class="game-panel">
+        <h1>КЛИКЕР</h1>
+        <p class="balance-caption">ТВОЙ БАЛАНС</p>
+        <div id="count">0</div>
+        <button id="clickButton" class="coin-button" type="button">
+            <img src="images/FITCOIN.gif" alt="FITCOIN">
+        </button>
+        <p class="click-hint">
+            Нажимай на монету, чтобы зарабатывать FITCOIN
+        </p>
+        <div class="stats">
+            <div class="stat-box">
+                <span>За клик</span>
+                <strong id="clickPowerValue">1</strong>
+            </div>
+            <div class="stat-box">
+                <span>Автокликер</span>
+                <strong id="autoPowerValue">0</strong>
+            </div>
         </div>
-
-        <div>
-               <input
-        class="btn"
-        type="button"
-        value="Автокликер уровень 1(10K)"
-        onclick="au1()"><br>
-
-        <input
-        class="btn"
-        type="button"
-        value="Автокликер уровень 2(20K)"
-        onclick="au2()"><br>
-
-        <input
-        class="btn"
-        type="button"
-        value="Автокликер уровень 3(50K)"
-        onclick="au3()"><br>
-
-        <input
-        class="btn"
-        type="button"
-        value="Автокликер уровень 4(100K)"
-        onclick="au4()"><br>
-
-        <input
-        class="btn"
-        type="button"
-        value="Автокликер уровень 5(200K)"
-        onclick="au5()"><br>
-        </div>
-
-        <div>
-               <input
-        class="btn"
-        type="button"
-        value="Сила автокликера уровень 1(10K)"
-        onclick="apw1()"><br>
-
-        <input
-        class="btn"
-        type="button"
-        value="Сила автокликера уровень 2(30K)"
-        onclick="apw2()"><br>
-
-        <input
-        class="btn"
-        type="button"
-        value="Сила автокликера уровень 3(50K)"
-        onclick="apw3()"><br>
-
-        </div>
+</section>
+<section class="upgrades-panel">
+    <h2>УЛУЧШЕНИЯ</h2>
+    <p class="panel-description">
+        Покупай улучшения за заработанные FITCOIN.
+    </p>
+    <div class="upgrade-card">
+        <h3>СИЛА НАЖАТИЯ</h3>
+        <p id="clickUpgradeDescription">
+            Уровень 1
+        </p>
+        <button class="upgrade-button" id="clickUpgradeButton">
+            УЛУЧШИТЬ · 10 000
+        </button>
     </div>
-    <div class="right">
-      <a class="nav-link" href=" ">Главная</a>
-      <a class="nav-link" href=" ">Колесо фартуны</a>
-      <a class="nav-link" href=" ">Спиши у Белодеда</a>
+    <div class="upgrade-card">
+        <h3>АВТОКЛИКЕР</h3>
+        <p id="autoUpgradeDescription">
+            Уровень 0
+        </p>
+        <button class="upgrade-button" id="autoUpgradeButton">
+            КУПИТЬ · 10 000
+        </button>
     </div>
-  </div>
-
-    
-    
-    <script src="js/storage.js"></script>
-    <script src="js/player.js"></script>
-    <script src="js/clicker.js"></script>
+    <div class="upgrade-card">
+        <h3>СИЛА АВТОКЛИКЕРА</h3>
+        <p id="autoPowerDescription">
+            Уровень 0
+        </p>
+        <button class="upgrade-button" id="autoPowerUpgradeButton">
+            УЛУЧШИТЬ · 10 000
+        </button>
+    </div>
+    <p id="upgradeMessage"></p>
+</section>
+</main>
+<script src="js/jquery-4.1.0.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/player.js"></script>
+<script src="js/clicker.js"></script>
 </body>
 </html>
