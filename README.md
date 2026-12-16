@@ -1,2 +1,2 @@
 # CLICKER-PROJECT
-Проект жопы
+NIGGERZ
