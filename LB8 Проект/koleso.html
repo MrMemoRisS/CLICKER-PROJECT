@@ -1,19 +1,62 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <title>Колесо фортуны</title>
-  <link rel="stylesheet" href="css/koleso.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/koleso.css">
+
+    <title>Колесо фортуны</title>
 </head>
 <body>
-  <div class="wheel-box">
-    <div class="arrow"></div>
-    <div class="wheel" id="wheel"></div>
-  </div>
+<header>
+    <a href="index.html">
+        <img src="images/spishi_u_belodeda_logo_v5_smooth_1075x144.png"
+             id="logoimg" alt="Логотип">
+    </a>
+</header>
+<nav id="navigation">
+    <ul id="navlist">
+        <li class="navlistpoint fontanim">ИГРЫ
+            <ul id="navlistdrop">
+                <li class="fontanim"><a href="clicker.html">КЛИКЕР</a></li>
+                <li class="fontanim"><a href="bombs.html">СПИШИ У БЕЛОДЕДА</a></li>
+                <li class="fontanim"><a href="koleso.html">КОЛЕСО ФОРТУНЫ</a></li>
+            </ul>
+        </li>
+    </ul>
+</nav>
+<main>
+    <section class="game-panel">
 
-  <button id="spinBtn">Крутить</button>
-  <p id="result">Нажмите «Крутить»</p>
+        <h1>КОЛЕСО ФОРТУНЫ</h1>
 
-  <script src="js/koleso.js"></script>
+        <p class="balance-caption">ТВОЙ БАЛАНС</p>
+        <div id="balance">0</div>
+
+        <div class="bet-panel">
+            <label for="betInput">ТВОЯ СТАВКА</label>
+            <input type="number" id="betInput" min="1" step="1" placeholder="Введите ставку">
+
+            <button id="spinBtn" type="button">КРУТИТЬ</button>
+        </div>
+
+        <div class="wheel-box">
+            <div class="arrow"></div>
+            <div class="wheel" id="wheel"></div>
+        </div>
+
+        <p id="result">Введите ставку и нажмите «Крутить»</p>
+
+    </section>
+</main>
+<script src="js/jquery-4.1.0.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/player.js"></script>
+<script src="js/koleso.js"></script>
 </body>
 </html>

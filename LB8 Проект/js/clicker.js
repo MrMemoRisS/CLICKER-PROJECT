@@ -23,14 +23,14 @@ let autoLevel = 0;
 let autoPowerLevel = 0;
 
 // Стоимость улучшений
-const clickCosts = [10000, 50000, 100000, 500000, 1000000];
-const autoCosts = [10000, 20000, 50000, 100000, 200000];
-const autoPowerCosts = [10000, 30000, 50000];
+const clickCosts = [700, 2000, 5000, 10000, 25000, 45000, 90000, 300000];
+const autoCosts = [6000, 12000, 25000, 50000, 100000];
+const autoPowerCosts = [6000, 18000, 40000];
 
 // Значения улучшений
-const clickValues = [2, 3, 5, 10, 15];
-const autoIntervals = [10000, 8000, 5000, 1000, 500];
-const autoPowerValues = [2, 5, 10];
+const clickValues = [5, 15, 40, 90, 180, 350, 700, 1500];
+const autoIntervals = [8000, 6500, 5000, 3500, 2500];
+const autoPowerValues = [3, 8, 15];
 
 let autoTimer = null;
 

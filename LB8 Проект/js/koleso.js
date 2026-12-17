@@ -1,81 +1,197 @@
+"use strict";
+
+$(document).ready(function() {
+
 const sectors = [
-  { text: "Ничего", color: "#2A111A", chance: 25 },
-  { text: "2x", color: "#471C2B", chance: 17 },
-  { text: "Ничего", color: "#2A111A", chance: 25 },
-  { text: "3x", color: "#D92650", chance: 14 },
-  { text: "2x", color: "#471C2B", chance: 16 },
-  { text: "5x", color: "#F59E0B", textColor: "#12070A", chance: 3 }
+    { text: "Ничего", color: "#2A111A", chance: 25, multiplier: 0 },
+    { text: "2x", color: "#471C2B", chance: 17, multiplier: 2 },
+    { text: "3x", color: "#D92650", chance: 14, multiplier: 3 },
+    { text: "2x", color: "#471C2B", chance: 16, multiplier: 2 },
+    { text: "Ничего", color: "#2A111A", chance: 25, multiplier: 0 },
+    { text: "5x", color: "#F59E0B", textColor: "#12070A", chance: 3, multiplier: 5 },
+    { text: "4x", color: "#8B2450", chance: 5, multiplier: 4 },
 ];
 
-const wheel = document.getElementById("wheel");
-const spinButton = document.getElementById("spinBtn");
-const resultText = document.getElementById("result");
+const wheel = $("#wheel");
+const spinButton = $("#spinBtn");
+const betInput = $("#betInput");
+const resultText = $("#result");
+const balanceElement = $("#balance");
 
 const sectorSize = 360 / sectors.length;
+
 let angle = 0;
 let winner = 0;
+let currentBet = 0;
+let isSpinning = false;
 
-// цветные секторы
+// Отображение баланса
+function updateBalance() {
+    balanceElement.text(
+        Player.balance.toLocaleString("ru-RU")
+    );
+}
+
+updateBalance();
+
+// Создание секторов
 let colors = [];
+
 for (let i = 0; i < sectors.length; i++) {
-  const start = i * sectorSize;
-  const end = start + sectorSize;
-  colors.push(`${sectors[i].color} ${start}deg ${end}deg`);
-}
-wheel.style.background = `conic-gradient(${colors.join(", ")})`;
+    const start = i * sectorSize;
+    const end = start + sectorSize;
 
-// подписи в центр каждого сектора
-for (let i = 0; i < sectors.length; i++) {
-  const label = document.createElement("span");
-  label.className = "label";
-  label.textContent = sectors[i].text;
-
-  if (sectors[i].textColor) {
-    label.style.color = sectors[i].textColor;
-    label.style.textShadow = "none";
-  }
-
-  const center = i * sectorSize + sectorSize / 2 - 90;
-  label.style.transform = `rotate(${center}deg) translate(64px, -50%)`;
-  wheel.appendChild(label);
+    colors.push(`${sectors[i].color} ${start}deg ${end}deg`);
 }
 
-// номер сектора по шансам
-function chooseWinner() {
-  let total = 0;
-  for (let i = 0; i < sectors.length; i++) {
-    total += sectors[i].chance;
-  }
+wheel.css(
+    "background",
+    `conic-gradient(${colors.join(", ")})`
+);
 
-  let randomNumber = Math.random() * total;
-  for (let i = 0; i < sectors.length; i++) {
-    randomNumber -= sectors[i].chance;
-    if (randomNumber < 0) {
-      return i;
+    // Создание подписей
+for (let i = 0; i < sectors.length; i++) {
+    const label = $("<span>");
+
+    label.addClass("label");
+    label.text(sectors[i].text);
+
+    if (sectors[i].textColor) {
+        label.css({
+            color: sectors[i].textColor,
+            textShadow: "none"
+        });
     }
-  }
 
-  return sectors.length - 1;
+    const center = i * sectorSize + sectorSize / 2 - 90;
+
+    label.css(
+        "transform",
+        `rotate(${center}deg) translate(64px, -50%)`
+    );
+
+    wheel.append(label);
 }
 
-// вращение
-spinButton.addEventListener("click", () => {
-  spinButton.disabled = true;
-  resultText.textContent = "Крутится...";
+// Выбор победителя по шансам
+function chooseWinner() {
+    let total = 0;
 
-  winner = chooseWinner();
+    for (let i = 0; i < sectors.length; i++) {
+        total += sectors[i].chance;
+    }
 
-  const sectorCenter = winner * sectorSize + sectorSize / 2;
-  const stopAngle = (360 - sectorCenter) % 360;
-  const currentPart = angle % 360;
-  const turn = (stopAngle - currentPart + 360) % 360;
+    let randomNumber = Math.random() * total;
 
-  angle += 360 * 5 + turn;
-  wheel.style.transform = `rotate(${angle}deg)`;
+    for (let i = 0; i < sectors.length; i++) {
+        randomNumber -= sectors[i].chance;
+
+        if (randomNumber < 0) {
+            return i;
+        }
+    }
+
+    return sectors.length - 1;
+}
+
+// Вращение колеса
+spinButton.on("click", function() {
+
+    if (isSpinning) {
+        return;
+    }
+
+    const bet = Number(betInput.val());
+
+    // Проверка ставки
+    if (!Number.isSafeInteger(bet) || bet <= 0) {
+        resultText.text("Введите корректную ставку!");
+        return;
+    }
+
+    if (bet > Player.balance) {
+        resultText.text("Недостаточно FITCOIN!");
+        return;
+    }
+
+    // Списание ставки
+    if (!Player.spendMoney(bet)) {
+        resultText.text("Не удалось списать ставку!");
+        updateBalance();
+        return;
+    }
+
+    currentBet = bet;
+    updateBalance();
+
+    isSpinning = true;
+
+    spinButton.prop("disabled", true);
+    betInput.prop("disabled", true);
+
+    resultText.text("Колесо крутится...");
+
+    winner = chooseWinner();
+
+    const sectorCenter = winner * sectorSize + sectorSize / 2;
+    const stopAngle = (360 - sectorCenter) % 360;
+    const currentPart = angle % 360;
+
+    const turn = (stopAngle - currentPart + 360) % 360;
+
+    angle += 360 * 5 + turn;
+
+    wheel.css("transform", `rotate(${angle}deg)`);
 });
 
-// приз после остановки
-wheel.addEventListener("transitionend", () => {
-  resultText.textContent = `Выпало: ${sectors[winner].text}`;
-  spinButton.disabled = false;
+// Результат после остановки колеса
+wheel.on("transitionend", function(event) {
+
+    if (event.originalEvent.propertyName !== "transform") {
+        return;
+    }
+
+    if (!isSpinning) {
+        return;
+    }
+
+    const prize = sectors[winner];
+
+    if (prize.multiplier > 0) {
+
+        const winnings = currentBet * prize.multiplier;
+
+        Player.addMoney(winnings);
+
+        resultText.text(
+            `Выпало: ${prize.text}. Выигрыш: ${winnings.toLocaleString("ru-RU")} FITCOIN`
+        );
+
+    } else {
+
+        resultText.text(
+            `Выпало: Ничего. Вы потеряли ${currentBet.toLocaleString("ru-RU")} FITCOIN`
+        );
+    }
+
+    updateBalance();
+
+    isSpinning = false;
+
+    spinButton.prop("disabled", false);
+    betInput.prop("disabled", false);
+
+    betInput.val("");
 });
+
+});
+
+// Выпадающее меню
+$(".navlistpoint").hover(
+    function() {
+        $(this).children("#navlistdrop").stop(true, true).slideDown(200);
+    },
+    function() {
+        $(this).children("#navlistdrop").stop(true, true).slideUp(200);
+    }
+);
