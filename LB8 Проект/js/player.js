@@ -43,6 +43,16 @@ const Player = {
             this.level = data.level ?? this.level;
             this.experience = data.experience ?? this.experience;
         }
+    },
+
+    reset() {
+        this.balance = 0;
+        this.clickPower = 1;
+        this.autoClickPower = 0;
+        this.level = 1;
+        this.experience = 0;
+
+        this.save();
     }
 };
 

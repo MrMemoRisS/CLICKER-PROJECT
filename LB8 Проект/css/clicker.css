@@ -318,6 +318,27 @@ h2 {
     cursor: not-allowed;
 }
 
+#newGameButton {
+    width: 70%;
+    margin-top: 25px;
+    padding: 12px;
+    border: 1px solid #7a354b;
+    border-radius: 10px;
+    background-image: radial-gradient(circle, #2A111A, #211217);
+    color: #C8A8B2;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#newGameButton:hover {
+    color: #F59E0B;
+    border-color: #F59E0B;
+    box-shadow: 0 0 12px #F59E0B;
+    transform: scale(1.02);
+}
+
 /* Сообщения */
 
 #upgradeMessage {
