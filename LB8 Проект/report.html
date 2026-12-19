@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Отчет по проекту</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 15px;
+            line-height: 1.5;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            border: 1px solid #999;
+            padding: 8px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Отчет о разработке программного продукта</h1>
+    <hr>
+
+    <h2>1. Основная информация</h2>
+    <p><strong>Название проекта:</strong> Игровой веб-портал «FITCOIN / Casino Clicker"</p>
+    <p><strong>Цель проекта:</strong> Разработка развлекательного веб-приложения с единой виртуальной валютой (FITCOIN), объединяющего мини-игры («Кликер», «Бомбочки», «Колесо фортуны») и общее клиентское хранилище прогресса.</p>
+    <p><strong>Дата начала работ:</strong> [13.12.2026]</p>
+    <p><strong>Дата завершения работ:</strong> [18.12.2026]</p>
+
+    <h2>2. Команда проекта и распределение модулей</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Член команды</th>
+                <th>Разработанный модуль</th>
+                <th>Оценка вклада (из 10)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>[Жукович М.С. 1]</td>
+                <td>Главная страница, навигация и единое хранилище данных, объединение страниц (<code>index.html</code>, <code>storage.js</code>, <code>player.js</code>)</td>
+                <td>10</td>
+            </tr>
+            <tr>
+                <td>Лютаревич К.О. 2]</td>
+                <td>Игровой модуль «Кликер» (<code>clicker.html</code>, <code>clicker.css</code>, <code>clicker.js</code>)</td>
+                <td>9</td>
+            </tr>
+            <tr>
+                <td>[Гринелевич К.О. 3]</td>
+                <td>Мини-игра «Бомбочки» (<code>bombs.html</code>, <code>bombs.css</code>, <code>bombs.js</code>)</td>
+                <td>9</td>
+            </tr>
+            <tr>
+                <td>[Зыблиенко И.А. 4]</td>
+                <td>Мини-игра «Колесо фортуны» и графика + документация(<code>koleso.html</code>, <code>koleso.css</code>, <code>koleso.js</code>)</td>
+                <td>9</td>
+            </tr>
+            <tr>
+                <td>[Шестак К.Д. 4]</td>
+                <td>Мини-игра «Колесо фортуны» и графика + документация (<code>koleso.html</code>, <code>koleso.css</code>, <code>koleso.js</code>)</td>
+                <td>9</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>3. Документация проекта</h2>
+    <p>Приложение построено без серверной части. Синхронизация баланса пользователя между страницами реализована через <code>localStorage</code>.</p>
+    <ul>
+        <li><strong>Стек технологий:</strong> HTML5, CSS3, JavaScript, jQuery 4.1.0.</li>
+        <li><strong>Ядро системы (<code>storage.js</code>, <code>player.js</code>):</strong> управление профилем и балансом валюты.</li>
+        <li><strong>Модули в разработке:</strong> «Краш» (<code>crash.html</code>), «Магазин» (<code>shop.html</code>), «Профиль» (<code>profile.html</code>).</li>
+    </ul>
+    <p><strong>Полная документация (GitHub Wiki):</strong> <a href="https://github.com">Перейти в Wiki проекта</a></p>
+
+</body>
+</html>
